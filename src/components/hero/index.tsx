@@ -13,11 +13,68 @@ const ROLES = [
   "Développeur Mobile",
 ];
 
+const PRODUCTS = [
+  {
+    name: "CashPoint",
+    url: "https://cash-point.space/",
+    logo: "https://cash-point.space/favicon.ico",
+  },
+  {
+    name: "Location Space",
+    url: "https://locationspace.site/",
+    logo: "https://locationspace.site/icon.png?icon.2urg0b5ro6mbp.png",
+  },
+  {
+    name: "PDF Sign",
+    url: "https://pdfsign.site/",
+    logo: "https://pdfsign.site/favicon.ico",
+  },
+  {
+    name: "VoaryLink",
+    url: "https://v2.voarylink.net/",
+    logo: "https://v2.voarylink.net/favicon.ico",
+  },
+];
+
 const STATS = [
   { value: "5+", label: "ans d'expérience" },
   { value: "+4", label: "dans dans une entreprise" },
   { value: "20+", label: "projets réalisés" },
 ];
+
+function ProductLogo({ product }: { product: (typeof PRODUCTS)[number] }) {
+  const [error, setError] = useState(false);
+
+  return (
+    <a
+      href={product.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={product.name}
+      title={product.name}
+      className="group/product flex items-center gap-2 px-3 py-2 rounded-xl bg-gray-900/60 border border-gray-800 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
+    >
+      {error ? (
+        <span className="w-5 h-5 rounded-md bg-white/[0.06] flex items-center justify-center text-[10px] font-bold text-gray-400">
+          {product.name.charAt(0)}
+        </span>
+      ) : (
+        <Image
+          src={product.logo}
+          alt={product.name}
+          width={20}
+          height={20}
+          className="rounded-md object-contain"
+          onError={() => setError(true)}
+          unoptimized
+        />
+      )}
+      <span className="text-xs text-gray-400 group-hover/product:text-white transition-colors duration-300">
+        {product.name}
+      </span>
+    </a>
+  );
+}
 
 export default function Heroes() {
   const [isVisible, setIsVisible] = useState(false);
@@ -233,6 +290,25 @@ export default function Heroes() {
               >
                 Me programmer un meet
               </Link>
+            </div>
+
+            {/* Plateformes créées */}
+            <div
+              className={`flex flex-col gap-2.5 transition-all duration-700 ${
+                isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-6"
+              }`}
+              style={{ transitionDelay: "700ms" }}
+            >
+              <span className="text-[11px] text-gray-600 uppercase tracking-widest text-center md:text-left">
+                Plateformes que j&apos;ai créées
+              </span>
+              <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+                {PRODUCTS.map((product) => (
+                  <ProductLogo key={product.name} product={product} />
+                ))}
+              </div>
             </div>
           </div>
         </div>
