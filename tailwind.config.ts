@@ -24,6 +24,9 @@ const config: Config = {
       "2xl": "1536px",
     },
     extend: {
+      fontFamily: {
+        display: ["var(--font-como)", "sans-serif"],
+      },
       colors: {
         primary: "#F37A1C",
         "primary-light": "#FF8C3A",

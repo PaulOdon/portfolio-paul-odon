@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import Magnetic from "../Magnetic";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -14,7 +15,7 @@ export default function Navbar() {
       setIsScrolled(window.scrollY > 50);
 
       // Détection de la section active
-      const sections = ["home", "projects", "experiences", "skills", "formations", "contact"];
+      const sections = ["home", "projects", "experiences", "contact"];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -55,8 +56,6 @@ export default function Navbar() {
     { id: "home", label: "Accueil" },
     { id: "projects", label: "Projets" },
     { id: "experiences", label: "Expériences" },
-    { id: "skills", label: "Compétences" },
-    { id: "formations", label: "Formations" },
     { id: "contact", label: "Contact" },
   ];
 
@@ -84,7 +83,7 @@ export default function Navbar() {
               />
             </div>
             <div className="hidden md:flex flex-col">
-              <span className="text-white font-bold text-lg bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+              <span className="font-display font-black text-lg bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
                 Paul Odon
               </span>
               <span className="text-xs text-gray-400 -mt-1">
@@ -115,26 +114,29 @@ export default function Navbar() {
 
           {/* CTA Button Desktop */}
           <div className="hidden md:block">
-            <a
-              href="/CV-Paul_Odon.pdf"
-              download="CV-Paul_Odon"
-              className="bg-gradient-to-r from-primary to-accent text-white px-6 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-primary/30 flex items-center gap-2"
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+            <Magnetic strength={0.25}>
+              <a
+                href="/CV-Paul_Odon.pdf"
+                download="CV-Paul_Odon"
+                data-cursor-hover
+                className="border border-gray-700 text-gray-300 hover:border-primary/60 hover:text-primary px-6 py-2.5 rounded-full font-medium text-sm transition-all duration-300 flex items-center gap-2"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
-              </svg>
-              CV
-            </a>
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  />
+                </svg>
+                CV
+              </a>
+            </Magnetic>
           </div>
 
           {/* Mobile Menu Button */}

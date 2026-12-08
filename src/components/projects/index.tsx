@@ -1,6 +1,9 @@
 "use client";
-import React, { useState, useRef, useCallback, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import SectionTitle from "../SectionTitle";
+import ArrowLink from "../ArrowLink";
 
 type ProjectLink = {
   label: string;
@@ -258,8 +261,6 @@ const PROJECTS: Project[] = [
   },
 ];
 
-const ALL_TYPES = ["Tous", "SaaS", "Web App", "Mobile", "Plateforme"] as const;
-
 const typeColors: Record<string, { badge: string; color: string }> = {
   SaaS: {
     badge: "bg-amber-500/10 text-amber-400 border-amber-500/20",
@@ -481,8 +482,7 @@ function CapturesGallery({
 /* ─── Project CTA (links / privé / en cours) ─── */
 function ProjectCTA({
   project,
-  color,
-  className = "pt-3 border-t border-white/[0.04] flex flex-wrap items-center gap-x-6 gap-y-2",
+  className = "pt-3 border-t border-white/[0.04] flex flex-wrap items-center gap-x-6 gap-y-3",
 }: {
   project: Project;
   color: { badge: string; color: string };
@@ -492,59 +492,12 @@ function ProjectCTA({
     <div className={className}>
       {project.links && project.links.length > 0 ? (
         project.links.map((link) => (
-          <a
-            key={link.url}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 text-sm text-gray-600 hover:text-white transition-all duration-500 group/link"
-          >
-            <span
-              className="w-0 group-hover/link:w-6 h-px transition-all duration-500"
-              style={{ background: `rgba(${color.color}, 0.5)` }}
-            />
+          <ArrowLink key={link.url} href={link.url}>
             {link.label}
-            <svg
-              className="w-4 h-4 -rotate-45 group-hover/link:rotate-0 transition-transform duration-500"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </a>
+          </ArrowLink>
         ))
       ) : project.url ? (
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 text-sm text-gray-600 hover:text-white transition-all duration-500 group/link"
-        >
-          <span
-            className="w-0 group-hover/link:w-6 h-px transition-all duration-500"
-            style={{ background: `rgba(${color.color}, 0.5)` }}
-          />
-          Voir le projet
-          <svg
-            className="w-4 h-4 -rotate-45 group-hover/link:rotate-0 transition-transform duration-500"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M17 8l4 4m0 0l-4 4m4-4H3"
-            />
-          </svg>
-        </a>
+        <ArrowLink href={project.url}>Voir le projet</ArrowLink>
       ) : project.status === "En cours" ? (
         <span className="inline-flex items-center gap-2 text-sm text-gray-700">
           <svg
@@ -589,7 +542,7 @@ function FeaturedCard({ project }: { project: Project }) {
   const color = typeColors[project.type];
 
   return (
-    <div className="group card-glow relative rounded-2xl bg-[#0a0a0a] overflow-hidden">
+    <div className="group card-glow relative rounded-2xl bg-[#0a0a0a] overflow-hidden transition-transform duration-500 hover:-translate-y-1">
       <div
         className="h-px w-full opacity-40 group-hover:opacity-100 transition-opacity duration-700"
         style={{
@@ -662,7 +615,7 @@ function FeaturedProjects({ projects }: { projects: Project[] }) {
   if (projects.length === 0) return null;
 
   return (
-    <div className="relative max-w-5xl mx-auto w-full px-4 flex flex-col gap-6">
+    <div className="relative w-full flex flex-col gap-6">
       <div className="flex items-center gap-2.5 sm:gap-3">
         <span className="text-[10px] font-semibold uppercase tracking-widest text-primary">
           À la une
@@ -678,305 +631,74 @@ function FeaturedProjects({ projects }: { projects: Project[] }) {
   );
 }
 
-/* ─── Project card (split layout) ─── */
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const color = typeColors[project.type];
-
-  return (
-    <div className="group card-glow flex-shrink-0 w-[85vw] sm:w-[90vw] md:w-[820px] lg:w-[900px] snap-center">
-      <div className="relative rounded-2xl bg-[#0a0a0a] overflow-hidden h-full">
-        {/* Top accent line */}
-        <div
-          className="h-px w-full opacity-40 group-hover:opacity-100 transition-opacity duration-700"
-          style={{
-            background: `linear-gradient(90deg, transparent, rgba(${color.color},0.5), transparent)`,
-          }}
-        />
-
-        <div className="flex flex-col md:flex-row h-full">
-          {/* ─── Mobile: Captures on top ─── */}
-          <div className="md:hidden p-4 pb-0">
-            <CapturesGallery project={project} />
-          </div>
-
-          {/* ─── Left: Description ─── */}
-          <div className="flex-1 p-5 sm:p-7 md:p-9 flex flex-col gap-4 md:gap-5 min-w-0">
-            {/* Meta */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-              <span className="text-[10px] font-mono text-gray-700 tracking-widest">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div className="w-4 sm:w-5 h-px bg-gray-800" />
-              <span
-                className={`text-[10px] px-2 sm:px-2.5 py-0.5 rounded-full border font-semibold uppercase tracking-widest ${color.badge}`}
-              >
-                {project.type}
-              </span>
-              <span className="text-[10px] text-gray-700 font-mono">
-                {project.year}
-              </span>
-              {project.status && (
-                <span className="text-[10px] px-2 sm:px-2.5 py-0.5 rounded-full border font-semibold uppercase tracking-widest bg-orange-500/10 text-orange-400 border-orange-500/20">
-                  {project.status}
-                </span>
-              )}
-            </div>
-
-            {/* Title + logo */}
-            <div className="flex items-center gap-3 sm:gap-4">
-              <Logo project={project} size={36} />
-              <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white leading-tight">
-                {project.title}
-              </h3>
-            </div>
-
-            {/* Description */}
-            <p className="text-gray-500 text-sm leading-relaxed flex-1">
-              {project.description}
-            </p>
-
-            {/* Tech */}
-            <div className="flex flex-wrap gap-1.5">
-              {project.technologies.slice(0, 6).map((tech) => (
-                <span
-                  key={tech}
-                  className="text-[11px] px-2 sm:px-2.5 py-1 rounded-full bg-white/[0.02] text-gray-600 border border-white/[0.04] group-hover:bg-white/[0.05] group-hover:text-gray-500 transition-all duration-300"
-                >
-                  {tech}
-                </span>
-              ))}
-              {project.technologies.length > 6 && (
-                <span className="text-[11px] px-2 sm:px-2.5 py-1 rounded-full bg-white/[0.02] text-gray-700 border border-white/[0.04]">
-                  +{project.technologies.length - 6}
-                </span>
-              )}
-            </div>
-
-            <ProjectCTA project={project} color={color} />
-          </div>
-
-          {/* ─── Desktop: Captures on right ─── */}
-          <div className="hidden md:block md:w-[380px] lg:w-[420px] flex-shrink-0 p-5 pl-0">
-            <CapturesGallery project={project} />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const AUTO_SCROLL_INTERVAL = 5000;
-
 export default function Projects() {
-  const [filter, setFilter] = useState<string>("Tous");
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   const featuredProjects = PROJECTS.filter((p) => p.featured);
-
-  const filtered =
-    filter === "Tous" ? PROJECTS : PROJECTS.filter((p) => p.type === filter);
-
-  const scrollToIndex = useCallback((index: number) => {
-    if (!scrollRef.current) return;
-    const container = scrollRef.current;
-    const cards = container.children;
-    if (!cards[index]) return;
-    const card = cards[index] as HTMLElement;
-    const scrollLeft =
-      card.offsetLeft - container.offsetWidth / 2 + card.offsetWidth / 2;
-    container.scrollTo({ left: scrollLeft, behavior: "smooth" });
-    setActiveIndex(index);
-  }, []);
-
-  const scrollPrev = useCallback(() => {
-    const newIndex = activeIndex <= 0 ? filtered.length - 1 : activeIndex - 1;
-    scrollToIndex(newIndex);
-  }, [activeIndex, filtered.length, scrollToIndex]);
-
-  const scrollNext = useCallback(() => {
-    const newIndex = activeIndex >= filtered.length - 1 ? 0 : activeIndex + 1;
-    scrollToIndex(newIndex);
-  }, [activeIndex, filtered.length, scrollToIndex]);
-
-  useEffect(() => {
-    const container = scrollRef.current;
-    if (!container) return;
-
-    const handleScroll = () => {
-      const cards = container.children;
-      const containerCenter = container.scrollLeft + container.offsetWidth / 2;
-      let closest = 0;
-      let closestDist = Infinity;
-      for (let i = 0; i < cards.length; i++) {
-        const card = cards[i] as HTMLElement;
-        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-        const dist = Math.abs(containerCenter - cardCenter);
-        if (dist < closestDist) {
-          closestDist = dist;
-          closest = i;
-        }
-      }
-      setActiveIndex(closest);
-    };
-
-    container.addEventListener("scroll", handleScroll, { passive: true });
-    return () => container.removeEventListener("scroll", handleScroll);
-  }, [filtered]);
-
-  useEffect(() => {
-    if (isPaused || filtered.length <= 1) return;
-    const interval = setInterval(() => {
-      const nextIndex =
-        activeIndex >= filtered.length - 1 ? 0 : activeIndex + 1;
-      scrollToIndex(nextIndex);
-    }, AUTO_SCROLL_INTERVAL);
-    return () => clearInterval(interval);
-  }, [activeIndex, filtered.length, isPaused, scrollToIndex]);
-
-  useEffect(() => {
-    setActiveIndex(0);
-    if (scrollRef.current) {
-      scrollRef.current.scrollTo({ left: 0, behavior: "smooth" });
-    }
-  }, [filter]);
+  const otherProjects = PROJECTS.filter((p) => !p.featured);
 
   return (
-    <div
-      className="flex flex-col w-full gap-12 relative"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
+    <div className="flex flex-col w-full gap-12 relative">
       {/* Background dot grid */}
       <div className="absolute inset-0 dot-grid pointer-events-none opacity-50" />
 
       {/* Header */}
-      <div className="relative text-center space-y-2">
-        <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
-          Projets Réalisés
-        </h2>
-        <div className="w-12 h-0.5 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
+      <div className="relative">
+        <SectionTitle eyebrow="Portfolio" title="Projets Réalisés" />
       </div>
 
       {/* Featured projects (à la une) */}
       <FeaturedProjects projects={featuredProjects} />
 
-      {/* Tous les projets label */}
-      <div className="relative flex items-center gap-2.5 sm:gap-3 max-w-5xl mx-auto w-full px-4">
+      {/* Autres projets label + toggle */}
+      <div className="relative flex items-center gap-2.5 sm:gap-3 w-full">
         <span className="text-[10px] font-semibold uppercase tracking-widest text-gray-600">
-          Tous les projets
+          Autres projets
         </span>
         <div className="flex-1 h-px bg-white/[0.06]" />
-      </div>
-
-      {/* Filters + nav */}
-      <div className="relative flex flex-col sm:flex-row items-center sm:justify-between gap-4 max-w-5xl mx-auto w-full px-4">
-        {/* Filters - scrollable on mobile */}
-        <div
-          className="flex items-center gap-1 overflow-x-auto scrollbar-hidden bg-white/[0.02] backdrop-blur-sm border border-white/[0.04] rounded-2xl p-1.5 max-w-full"
-          style={{ scrollbarWidth: "none" }}
+        <button
+          onClick={() => setShowAll((v) => !v)}
+          className="group/more inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors duration-300 shrink-0"
+          data-cursor-hover
         >
-          {ALL_TYPES.map((type) => (
-            <button
-              key={type}
-              onClick={() => setFilter(type)}
-              className={`relative px-3 sm:px-4 py-2 rounded-xl text-xs font-medium transition-all duration-300 focus:outline-none whitespace-nowrap flex-shrink-0 ${
-                filter === type
-                  ? "bg-white text-black shadow-lg shadow-white/10"
-                  : "text-gray-500 hover:text-white hover:bg-white/[0.04]"
-              }`}
-            >
-              {type}
-              {type !== "Tous" && (
-                <span
-                  className={`ml-1 ${filter === type ? "text-black/40" : "text-gray-700"}`}
-                >
-                  {PROJECTS.filter((p) => p.type === type).length}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-
-        {/* Nav arrows */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-mono text-gray-700 mr-2">
-            {String(activeIndex + 1).padStart(2, "0")}/
-            {String(filtered.length).padStart(2, "0")}
-          </span>
-          <button
-            onClick={scrollPrev}
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/[0.12] flex items-center justify-center transition-all duration-300 focus:outline-none cursor-pointer"
-            aria-label="Projet précédent"
-          >
-            <svg
-              className="w-4 h-4 text-gray-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M15 19l-7-7 7-7"
-              />
-            </svg>
-          </button>
-          <button
-            onClick={scrollNext}
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/[0.12] flex items-center justify-center transition-all duration-300 focus:outline-none cursor-pointer"
-            aria-label="Projet suivant"
-          >
-            <svg
-              className="w-4 h-4 text-gray-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      {/* Carousel */}
-      <div className="relative w-full">
-        <div className="absolute left-0 top-0 bottom-0 w-4 md:w-20 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-4 md:w-20 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
-
-        <div
-          ref={scrollRef}
-          className="flex gap-6 overflow-x-auto scrollbar-hidden snap-x snap-mandatory px-[calc(50%-45vw)] md:px-[calc(50%-410px)] lg:px-[calc(50%-450px)] py-4"
-          style={{ scrollbarWidth: "none" }}
-        >
-          {filtered.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
-          ))}
-        </div>
-      </div>
-
-      {/* Dot indicators */}
-      <div className="relative flex items-center justify-center gap-2">
-        {filtered.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => scrollToIndex(i)}
-            aria-label={`Projet ${i + 1}`}
-            className={`rounded-full transition-all duration-500 focus:outline-none cursor-pointer ${
-              i === activeIndex
-                ? "w-8 h-2 bg-primary"
-                : "w-2 h-2 bg-gray-800 hover:bg-gray-600"
+          {showAll ? "Voir moins" : "Voir plus"}
+          <svg
+            className={`w-4 h-4 transition-transform duration-300 ${
+              showAll ? "rotate-180" : ""
             }`}
-          />
-        ))}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 9l-7 7-7-7"
+            />
+          </svg>
+        </button>
       </div>
+
+      {/* Other projects grid (revealed on "Voir plus") */}
+      <AnimatePresence initial={false}>
+        {showAll && (
+          <motion.div
+            key="other-projects"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="relative overflow-hidden"
+          >
+            <div className="grid md:grid-cols-2 gap-5 sm:gap-6 w-full">
+              {otherProjects.map((project) => (
+                <FeaturedCard key={project.id} project={project} />
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

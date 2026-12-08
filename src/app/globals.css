@@ -8,7 +8,64 @@
   font-family: "Poppins", sans-serif;
 }
 
+@font-face {
+  font-family: "Como";
+  src: url("/fonts/fonnts.com-Como_Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Como";
+  src: url("/fonts/fonnts.com-Como_Medium.otf") format("opentype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Como";
+  src: url("/fonts/fonnts.com-Como_SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Como";
+  src: url("/fonts/fonnts.com-Como_Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Como";
+  src: url("/fonts/fonnts.com-Como_ExtraBold.otf") format("opentype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Como";
+  src: url("/fonts/fonnts.com-Como_Heavy.otf") format("opentype");
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --font-como: "Como";
+}
+
 @layer utilities {
+  /* Grain / noise texture overlay */
+  .grain-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Custom cursor */
+  .custom-cursor-active,
+  .custom-cursor-active a,
+  .custom-cursor-active button {
+    cursor: none !important;
+  }
   .hero-glow {
     position: relative;
     background: radial-gradient(

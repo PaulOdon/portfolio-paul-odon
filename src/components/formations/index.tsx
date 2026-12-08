@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import { MapPinIcon, CalendarIcon } from "@heroicons/react/24/outline";
+import ArrowLink from "../ArrowLink";
 
 export default function Formations() {
   const [isVisible, setIsVisible] = useState(false);
@@ -180,22 +181,7 @@ export default function Formations() {
 
               {/* Link */}
               <div className="relative z-10 mt-6 flex justify-end">
-                <a
-                  href="https://eni.mg/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-accent transition-all duration-300 group/link"
-                >
-                  <span>Découvrir l&apos;ENI</span>
-                  <svg
-                    className="w-3 h-3 transition-transform duration-300 group-hover/link:translate-x-0.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
+                <ArrowLink href="https://eni.mg/">Découvrir l&apos;ENI</ArrowLink>
               </div>
             </div>
           </div>

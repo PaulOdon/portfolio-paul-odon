@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";
+import CustomCursor from "@/components/CustomCursor";
+import IntroLoader from "@/components/IntroLoader";
+import SideNav from "@/components/SideNav";
 
 const inter = Montserrat({ subsets: ["latin"] });
 
@@ -227,7 +230,10 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className + " bg-black"}>
+        <IntroLoader />
+        <CustomCursor />
         <Navbar />
+        <SideNav />
         <main>{children}</main>
       </body>
     </html>

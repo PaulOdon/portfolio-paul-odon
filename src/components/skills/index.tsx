@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import SectionTitle from "../SectionTitle";
 
 type Skill = { name: string };
 
@@ -178,12 +179,7 @@ export default function Skills() {
 
       {/* Header */}
       <div className="text-center space-y-3">
-        <div>
-          <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-white via-gray-200 to-gray-500 bg-clip-text text-transparent mb-2 animate-text-shimmer">
-            Compétences
-          </h2>
-          <div className="w-16 h-0.5 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
-        </div>
+        <SectionTitle eyebrow="Stack" title="Compétences" />
         <p className="text-sm text-gray-500 max-w-lg mx-auto">
           4+ ans d&apos;expérience full stack — <span className="text-gray-400">{totalSkills} technologies</span> maîtrisées
         </p>

@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowDownTrayIcon } from "@heroicons/react/24/solid";
 import { Github, Linkedin } from "../icons";
 import Image from "next/image";
 import Link from "next/link";
 import WhatsappIcon from "../footer/WhatsappIcon";
+import Magnetic from "../Magnetic";
 
 const ROLES = [
   "Développeur React / Next.js",
@@ -42,6 +44,17 @@ const STATS = [
   { value: "20+", label: "projets réalisés" },
 ];
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, delay, ease: EASE },
+  }),
+};
+
 function ProductLogo({ product }: { product: (typeof PRODUCTS)[number] }) {
   const [error, setError] = useState(false);
 
@@ -52,6 +65,7 @@ function ProductLogo({ product }: { product: (typeof PRODUCTS)[number] }) {
       rel="noopener noreferrer"
       aria-label={product.name}
       title={product.name}
+      data-cursor-hover
       className="group/product flex items-center gap-2 px-3 py-2 rounded-xl bg-gray-900/60 border border-gray-800 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
     >
       {error ? (
@@ -77,14 +91,9 @@ function ProductLogo({ product }: { product: (typeof PRODUCTS)[number] }) {
 }
 
 export default function Heroes() {
-  const [isVisible, setIsVisible] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [typing, setTyping] = useState(true);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
 
   // Typewriter effect
   useEffect(() => {
@@ -114,91 +123,56 @@ export default function Heroes() {
   }, [displayed, typing, roleIndex]);
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-24 hero-glow relative overflow-hidden">
-      <div className="max-w-5xl mx-auto w-full">
-        <div className="grid md:grid-cols-5 gap-12 md:gap-16 items-center">
-          {/* Colonne photo */}
-          <div
-            className={`md:col-span-2 flex justify-center order-1 md:order-1 transition-all duration-700 ${
-              isVisible
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-10"
-            }`}
-            style={{ transitionDelay: "100ms" }}
+    <section className="min-h-screen flex items-center justify-center px-4 py-28 relative overflow-hidden">
+      {/* Grain texture */}
+      <div className="grain-overlay" />
+      {/* Ambient glow, subtle */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[640px] h-[640px] rounded-full bg-primary/[0.06] blur-[140px]" />
+      </div>
+
+      <div className="max-w-5xl mx-auto w-full relative">
+        {/* Accroche */}
+        <motion.span
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          custom={0}
+          className="block text-center md:text-left text-xs font-medium tracking-[0.3em] text-gray-600 uppercase mb-4"
+        >
+          Salut, je suis
+        </motion.span>
+
+        {/* Headline massif */}
+        <div className="overflow-hidden">
+          <motion.h1
+            initial={{ opacity: 0, y: 80 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.1, ease: EASE }}
+            className="font-display font-black text-center md:text-left leading-[0.85] tracking-tight text-[3.2rem] sm:text-[4.5rem] md:text-[6rem] lg:text-[7.5rem]"
           >
-            <div className="relative">
-              {/* Glow ambient */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/25 to-accent/20 blur-3xl scale-125 pointer-events-none" />
-              {/* Anneaux décoratifs */}
-              <div className="absolute -inset-3 rounded-full border border-primary/15" />
-              <div className="absolute -inset-6 rounded-full border border-gray-800/40" />
-              {/* Photo */}
-              <Image
-                alt="Photo de Paul Odon ANDRIANANTENAINA, développeur full stack"
-                src="/Paul.jpg"
-                width={220}
-                height={220}
-                className="relative rounded-full border-4 border-primary/70 shadow-2xl shadow-primary/20"
-                priority
-              />
-              {/* Badge disponibilité */}
-              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/95 border border-gray-800 px-3 py-1.5 rounded-full whitespace-nowrap text-xs shadow-lg">
-                <span className="w-1.5 h-1.5 rounded-full bg-glow-green animate-pulse" />
-                {/* <span className="text-gray-300 font-medium">
-                  Disponible pour missions
-                </span> */}
-              </div>
-            </div>
-          </div>
+            <span className="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+              Paul
+            </span>{" "}
+            <span className="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+              Odon
+            </span>
+          </motion.h1>
+        </div>
 
+        <div className="grid md:grid-cols-5 gap-10 md:gap-14 items-center mt-10">
           {/* Colonne texte */}
-          <div className="md:col-span-3 flex flex-col gap-5 text-center md:text-left order-2 md:order-2">
-            {/* Accroche + nom */}
-            <div
-              className={`transition-all duration-700 ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-6"
-              }`}
-              style={{ transitionDelay: "200ms" }}
-            >
-              <span className="text-xs font-medium tracking-[0.2em] text-gray-600 uppercase">
-                Salut, je suis
-              </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mt-2 leading-tight">
-                <span className="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-                  Paul{" "}
-                </span>
-                <span className="bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent">
-                  Odon
-                </span>
-              </h1>
-            </div>
-
+          <div className="md:col-span-3 flex flex-col gap-5 text-center md:text-left order-2 md:order-1">
             {/* Typewriter */}
-            <div
-              className={`transition-all duration-700 ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-6"
-              }`}
-              style={{ transitionDelay: "300ms" }}
-            >
-              <p className="text-base md:text-lg font-medium text-accent min-h-[1.75rem] flex items-center justify-center md:justify-start gap-0.5">
+            <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={0.3}>
+              <p className="text-base md:text-lg font-medium text-white min-h-[1.75rem] flex items-center justify-center md:justify-start gap-0.5">
                 {displayed}
-                <span className="w-0.5 h-5 bg-accent inline-block animate-pulse ml-0.5" />
+                <span className="w-0.5 h-5 bg-white inline-block animate-pulse ml-0.5" />
               </p>
-            </div>
+            </motion.div>
 
             {/* Bio courte */}
-            <div
-              className={`transition-all duration-700 ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-6"
-              }`}
-              style={{ transitionDelay: "400ms" }}
-            >
+            <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={0.4}>
               <p className="text-gray-400 text-sm leading-relaxed max-w-md mx-auto md:mx-0">
                 Ingénieur développeur passionné par la conception de plateformes
                 web & mobiles modernes, spécialisé dans l&apos;écosystème{" "}
@@ -207,16 +181,15 @@ export default function Heroes() {
                 </span>
                 .
               </p>
-            </div>
+            </motion.div>
 
             {/* Réseaux + stats */}
-            <div
-              className={`flex flex-col gap-4 transition-all duration-700 ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-6"
-              }`}
-              style={{ transitionDelay: "500ms" }}
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              custom={0.5}
+              className="flex flex-col gap-4"
             >
               {/* Icônes réseaux */}
               <div className="flex items-center gap-2.5 justify-center md:justify-start">
@@ -225,6 +198,7 @@ export default function Heroes() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Profil LinkedIn"
+                  data-cursor-hover
                   className="p-2.5 rounded-full bg-gray-900 border border-gray-800 hover:border-accent/50 hover:bg-accent/10 text-gray-400 hover:text-accent transition-all duration-300"
                 >
                   <Linkedin />
@@ -234,6 +208,7 @@ export default function Heroes() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Profil GitHub"
+                  data-cursor-hover
                   className="p-2.5 rounded-full bg-gray-900 border border-gray-800 hover:border-gray-500 hover:bg-gray-800 text-gray-400 hover:text-white transition-all duration-300"
                 >
                   <Github />
@@ -243,6 +218,7 @@ export default function Heroes() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
+                  data-cursor-hover
                   className="p-4 rounded-full bg-gray-900 border border-gray-800 hover:border-green-500/50 hover:bg-green-500/10 text-gray-400 hover:text-green-400 transition-all duration-300"
                 >
                   <WhatsappIcon />
@@ -263,43 +239,47 @@ export default function Heroes() {
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
             {/* CTAs */}
-            <div
-              className={`flex flex-col sm:flex-row gap-3 justify-center md:justify-start transition-all duration-700 ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-6"
-              }`}
-              style={{ transitionDelay: "600ms" }}
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              custom={0.6}
+              className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start"
             >
-              <a
-                href="/CV-Paul_Odon.pdf"
-                download="CV-Paul_Odon"
-                className="group bg-gradient-to-r from-primary to-primary-light text-white px-6 py-3 rounded-full flex items-center font-semibold gap-2 justify-center transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/25 text-sm"
-              >
-                <ArrowDownTrayIcon className="w-4 group-hover:animate-bounce" />
-                Télécharger mon CV
-              </a>
-              <Link
-                href="https://calendly.com/paulodon/meet-me"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border border-gray-700 text-gray-300 hover:border-accent/60 hover:text-accent px-6 py-3 rounded-full flex items-center font-medium gap-2 justify-center transition-all duration-300 hover:scale-105 text-sm"
-              >
-                Me programmer un meet
-              </Link>
-            </div>
+              <Magnetic>
+                <a
+                  href="/CV-Paul_Odon.pdf"
+                  download="CV-Paul_Odon"
+                  data-cursor-hover
+                  className="group border border-gray-700 text-gray-300 hover:border-primary/60 hover:text-primary px-6 py-3 rounded-full flex items-center font-medium gap-2 justify-center transition-all duration-300 text-sm"
+                >
+                  <ArrowDownTrayIcon className="w-4 group-hover:animate-bounce" />
+                  Télécharger mon CV
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <Link
+                  href="https://calendly.com/paulodon/meet-me"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor-hover
+                  className="border border-gray-700 text-gray-300 hover:border-accent/60 hover:text-accent px-6 py-3 rounded-full flex items-center font-medium gap-2 justify-center transition-all duration-300 text-sm"
+                >
+                  Me programmer un meet
+                </Link>
+              </Magnetic>
+            </motion.div>
 
             {/* Plateformes créées */}
-            <div
-              className={`flex flex-col gap-2.5 transition-all duration-700 ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-6"
-              }`}
-              style={{ transitionDelay: "700ms" }}
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              custom={0.7}
+              className="flex flex-col gap-2.5"
             >
               <span className="text-[11px] text-gray-600 uppercase tracking-widest text-center md:text-left">
                 Plateformes que j&apos;ai créées
@@ -309,24 +289,47 @@ export default function Heroes() {
                   <ProductLogo key={product.name} product={product} />
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
+
+          {/* Colonne photo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
+            className="md:col-span-2 flex justify-center order-1 md:order-2"
+          >
+            <div className="relative">
+              <div className="absolute -inset-4 rounded-full border border-primary/15" />
+              <Image
+                alt="Photo de Paul Odon ANDRIANANTENAINA, développeur full stack"
+                src="/Paul.jpg"
+                width={200}
+                height={200}
+                className="relative rounded-full border-4 border-primary/70 shadow-2xl shadow-primary/20"
+                priority
+              />
+              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/95 border border-gray-800 px-3 py-1.5 rounded-full whitespace-nowrap text-xs shadow-lg">
+                <span className="w-1.5 h-1.5 rounded-full bg-glow-green animate-pulse" />
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Scroll down */}
-      <button
+      <motion.button
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
         onClick={() => {
           const el = document.getElementById("projects");
           if (el) el.scrollIntoView({ behavior: "smooth" });
         }}
         aria-label="Aller à la section suivante"
-        className={`absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 transition-all duration-700 focus:outline-none cursor-pointer ${
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        }`}
-        style={{ transitionDelay: "900ms" }}
+        data-cursor-hover
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 focus:outline-none cursor-pointer"
       >
-        {/* <span className="text-xs text-gray-700 tracking-widest uppercase">Scroll</span> */}
         <svg
           className="w-4 h-4 text-gray-700 animate-bounce"
           fill="none"
@@ -340,7 +343,7 @@ export default function Heroes() {
             d="M19 9l-7 7-7-7"
           />
         </svg>
-      </button>
+      </motion.button>
     </section>
   );
 }

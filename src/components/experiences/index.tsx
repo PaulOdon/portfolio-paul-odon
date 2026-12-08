@@ -4,6 +4,7 @@ import { EPXERIENCE_LIST } from "./experienceList";
 import ExperienceItem from "./ExperienceItem";
 import { parseExperienceTitle } from "./ExperienceParser";
 import { useRef } from "react";
+import SectionTitle from "../SectionTitle";
 
 const topTechnologies = [
   "Next.js", "Nuxt.js", "Nest.js", "React Native",
@@ -41,12 +42,7 @@ export default function Experiences() {
     <div className="flex flex-col w-full gap-8">
       {/* Section Header — masqué sur mobile quand le détail est affiché */}
       <div className={`text-center space-y-4 ${showMobileDetail ? "hidden md:block" : ""}`}>
-        <div>
-          <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent mb-2">
-            Parcours Professionnel
-          </h2>
-          <div className="w-16 h-0.5 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
-        </div>
+        <SectionTitle eyebrow="Carrière" title="Parcours Professionnel" />
         <div className="flex items-center justify-center gap-1.5 flex-wrap text-xs">
           <span className="text-gray-500">Stack principal:</span>
           {topTechnologies.map((tech) => (

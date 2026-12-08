@@ -1,5 +1,6 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
+import { motion, Variants } from "framer-motion";
 
 interface AnimatedSectionProps {
   children: React.ReactNode;
@@ -9,6 +10,33 @@ interface AnimatedSectionProps {
   animation?: "fade-up" | "fade-down" | "fade-left" | "fade-right" | "scale" | "slide-up";
 }
 
+const variantsByAnimation: Record<string, Variants> = {
+  "fade-up": {
+    hidden: { opacity: 0, y: 48 },
+    visible: { opacity: 1, y: 0 },
+  },
+  "fade-down": {
+    hidden: { opacity: 0, y: -48 },
+    visible: { opacity: 1, y: 0 },
+  },
+  "fade-left": {
+    hidden: { opacity: 0, x: -48 },
+    visible: { opacity: 1, x: 0 },
+  },
+  "fade-right": {
+    hidden: { opacity: 0, x: 48 },
+    visible: { opacity: 1, x: 0 },
+  },
+  scale: {
+    hidden: { opacity: 0, scale: 0.92 },
+    visible: { opacity: 1, scale: 1 },
+  },
+  "slide-up": {
+    hidden: { opacity: 0, y: 64 },
+    visible: { opacity: 1, y: 0 },
+  },
+};
+
 export default function AnimatedSection({
   children,
   id,
@@ -16,58 +44,21 @@ export default function AnimatedSection({
   delay = 0,
   animation = "fade-up",
 }: AnimatedSectionProps) {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              setIsVisible(true);
-            }, delay);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: "50px",
-      }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
-  }, [delay]);
-
-  const animationClasses = {
-    "fade-up": "animate-fade-up",
-    "fade-down": "animate-fade-down",
-    "fade-left": "animate-fade-left",
-    "fade-right": "animate-fade-right",
-    "scale": "animate-scale",
-    "slide-up": "animate-slide-up",
-  };
-
   return (
-    <div
-      ref={sectionRef}
+    <motion.div
       id={id}
-      className={`relative transition-all duration-1000 ${
-        isVisible
-          ? `opacity-100 ${animationClasses[animation]}`
-          : "opacity-0 translate-y-10"
-      } ${className}`}
+      className={`relative ${className}`}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.15, margin: "0px 0px -50px 0px" }}
+      variants={variantsByAnimation[animation]}
+      transition={{
+        duration: 0.8,
+        delay: delay / 1000,
+        ease: [0.16, 1, 0.3, 1],
+      }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

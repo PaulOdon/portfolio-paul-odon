@@ -7,6 +7,7 @@ import {
   EnvelopeIcon,
 } from "@heroicons/react/24/outline";
 import WhatsappIcon from "./WhatsappIcon";
+import SectionTitle from "../SectionTitle";
 
 function ContactCard({
   children,
@@ -116,12 +117,7 @@ export default function Contacts() {
 
       {/* Header */}
       <div className="text-center space-y-4">
-        <div>
-          <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-white via-gray-200 to-gray-500 bg-clip-text text-transparent mb-2 animate-text-shimmer">
-            Restons en Contact
-          </h2>
-          <div className="w-16 h-0.5 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
-        </div>
+        <SectionTitle eyebrow="Contact" title="Restons en Contact" />
         <p className="text-gray-400 max-w-2xl mx-auto text-sm md:text-base">
           Une idée de projet ? Une collaboration ? N&apos;hésitez pas à me contacter !
         </p>
@@ -289,9 +285,9 @@ export default function Contacts() {
             Portfolio Paul Odon &mdash; {new Date().getFullYear()}
           </p>
           <div className="flex items-center gap-3 text-xs text-gray-600">
-            <span>v0.8</span>
+            <span>v0.9</span>
             <span className="w-1 h-1 bg-gray-700 rounded-full" />
-            <span>Mise à jour: 22.02.2026</span>
+            <span>Mise à jour: 08.12.2026</span>
           </div>
         </div>
       </div>
